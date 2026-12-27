@@ -116,16 +116,50 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 <div style="flex: 1 1 420px">
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 6vw, 38px); letter-spacing: -0.03em">Let’s work together.</h2>
 <p style="margin: 10px 0 0; font-size: 17px; color: #C9D1E3">Summer 2027: strategy, operations, program or data roles.</p>
-<p style="margin: 6px 0 0; font-size: 17px; color: #C9D1E3">Or write to me at <a href="mailto:matt.sareno@yale.edu" style="color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">matt.sareno@yale.edu</a></p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="mailto:matt.sareno@yale.edu" style="padding: 14px 22px; background: #FFFFFF; color: #14213D; border-radius: 999px; font-weight: 700; font-size: 15px">Email me</a>
+<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 14px 22px; border: 0; background: #FFFFFF; color: #14213D; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer" type="button">
+<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#3A5BD9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
+<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#1E6250" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
+</button>
 <a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 14px 22px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px" target="_blank">LinkedIn</a>
 <a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 14px 22px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px" target="_blank">Resume</a>
 </div>
 </div>
 </section>
 </div>
-
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s);render()}}
+class Component extends DCLogic {
+  state = { copied: false };
+  copyEmail = async () => {
+    const email = 'matt.sareno@yale.edu';
+    let ok = true;
+    try { await navigator.clipboard.writeText(email); }
+    catch (e) {
+      // older browsers: copy through a hidden text box
+      const was = document.activeElement, box = document.createElement('textarea');
+      box.value = email; box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box); box.select();
+      ok = document.execCommand('copy');
+      box.remove(); if (was) was.focus({ preventScroll: true });
+    }
+    if (!ok) return;
+    this.setState({ copied: true });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+  renderVals() {
+    return { accent: this.props.accent ?? '#3A5BD9', copyEmail: this.copyEmail, emailShow: this.state.copied ? 'hidden' : 'visible', copiedShow: this.state.copied ? 'visible' : 'hidden' };
+  }
+}
+const c=new Component(),q=s=>document.querySelectorAll(s);
+function render(){const v=c.renderVals(),f=t=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]);
+q('[data-if]').forEach(e=>{e.hidden=!v[e.dataset.if]});
+q('[data-bind]').forEach(e=>{for(const [a,t] of Object.entries(JSON.parse(e.dataset.bind)))e.setAttribute(a,f(t))});
+q('[data-click]').forEach(e=>{e.onclick=v[e.dataset.click]});
+q('[data-ref]').forEach(e=>{if(e.offsetParent&&!e.done){e.done=1;v[e.dataset.ref](e)}})}
+render();
+</script>
 </body>
 </html>
