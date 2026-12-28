@@ -14,44 +14,40 @@
 <style>
 body{margin:0;background:#F6F7F9}
 a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
-@media (max-width:640px){.hdr{position:static!important}.hdr header{padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}.nav{width:100%;box-sizing:border-box;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:13px!important;padding:4px!important}.nav a{padding:12px 9px!important}}
-@media (max-width:374px){.nav{font-size:12px!important}.nav a{padding:12px 6px!important}}
-.wash,.band{position:absolute;z-index:-1;left:50%;translate:-50% 0;width:100vw;overflow:hidden}
-.wash{top:0;border-radius:0 0 50% 50% / 0 0 clamp(36px,8vw,110px) clamp(36px,8vw,110px)}
-.band{bottom:0;border-radius:50% 50% 0 0 / clamp(36px,8vw,110px) clamp(36px,8vw,110px) 0 0}
-.blob{position:absolute;z-index:-1;border-radius:50%}
-.wash .blob{width:clamp(180px,40vw,620px);aspect-ratio:1;right:max(-9vw,-150px);top:-110px;z-index:0}
-.hs{width:clamp(70px,13vw,176px);height:auto;right:clamp(14px,8vw,150px);top:clamp(16px,5vw,64px)}
-@media (max-width:640px){.wash .blob{top:-62px;right:-58px;width:176px}.hs{width:66px;right:14px;top:14px}.h1star{display:none}}
+.hdr{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.94);backdrop-filter:blur(8px)}
+@supports (animation-timeline:scroll()){.hdr{animation:edge linear both;animation-timeline:scroll();animation-range:0 60px}}
+@keyframes edge{from{box-shadow:0 1px 0 transparent}to{box-shadow:0 1px 0 #D8DDE6}}
+#contact{scroll-margin-top:90px}
+.q .nav{display:flex;gap:clamp(10px,3.2vw,28px);font-size:15px;font-weight:600}.q .nav a{padding:13px 0}
+@media (max-width:640px){.hdr.q{top:-44px}.q .nav{font-size:14px}}
+@media (max-width:374px){.q .nav{font-size:13px}}
+.q .nav a.on{color:#3A5BD9;box-shadow:inset 0 -2px 0 #3A5BD9}
+/* soft color at the top; the menu picks up its background as you scroll */
+.hdr{background:rgba(246,247,249,.62)}
+@supports (animation-timeline:scroll()){.hdr{background:transparent;backdrop-filter:none;animation:tintbar linear both;animation-timeline:scroll();animation-range:0 90px}}
+@keyframes tintbar{from{background:rgba(246,247,249,0);backdrop-filter:blur(0);box-shadow:0 1px 0 transparent}to{background:rgba(246,247,249,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 #D8DDE6}}
 [hidden]{display:none!important}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}a:focus-visible,button:focus-visible{outline:3px solid #3A5BD9;outline-offset:3px}
 </style>
 </head>
 <body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
-<div class="hdr" style="position: sticky; top: 0; z-index: 10; background: #F6F7F9; border-bottom: 1px solid #E3E7EE">
-<header style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; box-sizing: border-box">
-<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap"><a href="index.html" style="font-weight: 800; font-size: 19px">Matt Sareno</a><a href="kasama.html" style="font-size: 14px; font-weight: 600; color: #4B5468; padding: 8px 14px; background: #FFFFFF; border-radius: 999px">← Kasama</a></div>
-<nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600; background: #FFFFFF; padding: 6px; border-radius: 999px">
-<a href="operations.html" style="padding: 10px 16px; border-radius: 999px; background: #E6EBFB">Operations</a>
-<a href="data.html" style="padding: 10px 16px; border-radius: 999px">Data</a>
-<a href="research.html" style="padding: 10px 16px; border-radius: 999px">Research</a>
-<a href="about.html" style="padding: 10px 16px; border-radius: 999px">About</a>
-<a href="index.html#contact" style="padding: 10px 16px; border-radius: 999px; background: #14213D; color: #FFFFFF">Contact</a>
-</nav>
-</header>
-</div>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box; position: relative"><div class="wash" style="background: #FCEBC5; bottom: 190px"></div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; margin-top: 12px">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: linear-gradient(#DCE6FC 0, #DCE6FC 50px, #F6F7F9 480px) no-repeat, #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
+<div class="hdr q"><header style="max-width: 1140px; margin: 0 auto; padding-top: 10px; padding-bottom: 10px; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; column-gap: 24px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-weight: 700; font-size: 16px; padding: 11px 0">Matt Sareno</a>
+<nav aria-label="Main" class="nav"><a class="on" href="operations.html">Operations</a><a href="data.html">Data</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+</header></div>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box; position: relative">
+<a href="kasama.html" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 600; color: #4B5468">← Kasama</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; margin-top: 4px">
 <div style="flex: 3 1 min(100%, 560px); min-width: 0">
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #2A44B0">OPERATIONS</span>
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410">COMMUNITY</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #2A44B0; box-shadow: 0 0 0 1px #E1E5EC">OPERATIONS</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410; box-shadow: 0 0 0 1px #E1E5EC">COMMUNITY</span>
 </div>
-<h1 style="margin: 18px 0 0; font-weight: 800; font-size: clamp(36px, 8vw, 60px); line-height: 1.02; letter-spacing: -0.035em">From $110 to $1,500: Kasama’s YaleSOAR campaign</h1>
-<p style="margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: #4B5468; max-width: 680px">I planned Kasama’s YaleSOAR alumni campaign as co-treasurer and led it live as co-president. It raised about 14 times the previous campaign and helped send us to the Filipino Ivy League Conference.</p>
+<h1 style="margin: 18px 0 0; font-weight: 800; font-size: clamp(31px, 7.5vw, 46px); line-height: 1.02; letter-spacing: -0.035em">From $110 to $1,500: Kasama’s YaleSOAR campaign</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5; color: #4B5468; max-width: 680px">I planned Kasama’s YaleSOAR alumni campaign as co-treasurer and led it live as co-president. It raised about 14 times the previous campaign and helped send us to the Filipino Ivy League Conference.</p>
 </div>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
-<div aria-label="This project sits where operations and community overlap" role="img" style="position: relative; width: 150px; height: 140px">
+<div aria-label="This project sits where operations and community overlap" role="img" style="position: relative; width: 150px; height: 140px; zoom: .78">
 <span style="position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; background: #3A5BD9; opacity: 0.85"></span>
 <span style="position: absolute; right: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; background: #8FC1B5; opacity: 0.3"></span>
 <span style="position: absolute; left: 33px; bottom: 0; width: 84px; height: 84px; border-radius: 50%; background: #F2C46D; opacity: 0.9"></span>
@@ -60,25 +56,25 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 <span style="font-size: 12px; font-weight: 600; color: #4B5468">Operations × Community</span>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 16px; overflow: hidden; margin-top: 36px">
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">ROLE</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Co-treasurer → Co-President, campaign lead</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">CONTEXT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">YaleSOAR, Yale’s alumni giving campaign · Fall 2025 – Spring 2026</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">TEAM</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Led an ad-hoc SOAR Outreach Committee</p></div>
-<div style="background: #14213D; color: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #C9D1E3">RESULT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 700">200% of goal</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 12px; overflow: hidden; margin-top: 24px">
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">ROLE</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Co-treasurer → Co-President, campaign lead</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">CONTEXT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">YaleSOAR, Yale’s alumni giving campaign · Fall 2025 – Spring 2026</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">TEAM</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Led an ad-hoc SOAR Outreach Committee</p></div>
+<div style="background: #14213D; color: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #C9D1E3">RESULT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 700">200% of goal</p></div>
 </div>
-<div style="width: 100%; aspect-ratio: 2 / 1; margin-top: 28px; border-radius: 24px; background: #C9743F; overflow: hidden"><img alt="Campaign graphic: “Send Kasama to FIL 2026” over a photo of students dancing Tinikling" src="assets/soar-send-kasama-wide.jpg" style="display: block; width: 100%; height: 100%; object-fit: cover"/></div>
+<div style="width: 100%; aspect-ratio: 2 / 1; margin-top: 28px; border-radius: 14px; background: #C9743F; overflow: hidden"><img alt="Campaign graphic: “Send Kasama to FIL 2026” over a photo of students dancing Tinikling" src="assets/soar-send-kasama-wide.jpg" style="display: block; width: 100%; height: 100%; object-fit: cover"/></div>
 </section>
 <section style="max-width: 1140px; margin: 0 auto; padding: 8px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 17px; line-height: 1.5"><strong style="font-weight: 800">$1,500</strong> raised from <strong style="font-weight: 800">19</strong> donations.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#1E6250" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 17px; line-height: 1.5"><strong style="font-weight: 800">200%</strong> of our $750 goal.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#C08A1E" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 17px; line-height: 1.5">About <strong style="font-weight: 800">14×</strong> the $110 the previous campaign raised.</p></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 700">$1,500</strong> raised from <strong style="font-weight: 700">19</strong> donations.</p></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#1E6250" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 700">200%</strong> of our $750 goal.</p></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC"><svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#C08A1E" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg><p style="margin: 0; font-size: 16px; line-height: 1.5">About <strong style="font-weight: 700">14×</strong> the $110 the previous campaign raised.</p></div>
 </div>
 </section>
 <section style="max-width: 1140px; margin: 0 auto; padding: 8px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box">
-<div style="background: #FFFFFF; border-radius: 24px; padding: clamp(20px, 5vw, 36px) clamp(20px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 48px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: clamp(18px, 4vw, 26px) clamp(18px, 4vw, 30px); display: flex; flex-wrap: wrap; gap: 48px; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="flex: 1 1 min(100%, 420px); min-width: 0">
-<h2 style="margin: 0 0 22px; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">The jump, to scale</h2>
+<h2 style="margin: 0 0 22px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">The jump, to scale</h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 14px"><span style="width: 110px; flex-shrink: 0; font-size: 14px; color: #4B5468">Last campaign</span><span style="height: 26px; width: calc((100% - 196px) * 0.0733); flex-shrink: 0; background: #C9D1E3; border-radius: 4px"></span><span style="font-size: 14px; font-weight: 700">$110</span></div>
 <div style="display: flex; align-items: center; gap: 14px"><span style="width: 110px; flex-shrink: 0; font-size: 14px; color: #4B5468">Our goal</span><span style="height: 26px; width: calc((100% - 196px) * 0.5); flex-shrink: 0; background: #F2C46D; border-radius: 4px"></span><span style="font-size: 14px; font-weight: 700">$750</span></div>
@@ -86,43 +82,43 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 </div>
 </div>
 <div style="flex: 1 1 min(100%, 380px); min-width: 0">
-<h2 style="margin: 0 0 22px; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Every gift, by size</h2>
+<h2 style="margin: 0 0 22px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Every gift, by size</h2>
 <div aria-label="19 gifts: one of $200, ten of $100, five of $50, one of $30 and two of $10" role="img" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="width: 59px; height: 59px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$200"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 46px; height: 46px; border-radius: 50%; background: #3A5BD9; display: inline-block" title="$100"></span><span style="width: 37px; height: 37px; border-radius: 50%; background: #8FC1B5; display: inline-block" title="$50"></span><span style="width: 37px; height: 37px; border-radius: 50%; background: #8FC1B5; display: inline-block" title="$50"></span><span style="width: 37px; height: 37px; border-radius: 50%; background: #8FC1B5; display: inline-block" title="$50"></span><span style="width: 37px; height: 37px; border-radius: 50%; background: #8FC1B5; display: inline-block" title="$50"></span><span style="width: 37px; height: 37px; border-radius: 50%; background: #8FC1B5; display: inline-block" title="$50"></span><span style="width: 32px; height: 32px; border-radius: 50%; background: #F2C46D; display: inline-block" title="$30"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #F2C46D; display: inline-block" title="$10"></span><span style="width: 24px; height: 24px; border-radius: 50%; background: #F2C46D; display: inline-block" title="$10"></span></div>
 <p style="margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: #4B5468">19 gifts: one $200, ten $100, five $50, one $30 and two $10. Most of the total came from mid-sized gifts, not one big donor.</p>
 </div>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">The problem</h2>
-<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 18px; line-height: 1.7; color: #2E3850">Kasama’s previous YaleSOAR campaign set a $5,500 goal and raised $110. One busy officer ran it alone, with little outreach. Yale’s funding rounds cover campus events, but this year we wanted to send members to the Filipino Ivy League Conference at UPenn, and that needed money from somewhere else.</p>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">The problem</h2>
+<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 16px; line-height: 1.7; color: #2E3850">Kasama’s previous YaleSOAR campaign set a $5,500 goal and raised $110. One busy officer ran it alone, with little outreach. Yale’s funding rounds cover campus events, but this year we wanted to send members to the Filipino Ivy League Conference at UPenn, and that needed money from somewhere else.</p>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">What I did</h2>
+<section style="max-width: 1140px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">What I did</h2>
 <ol style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Set a realistic goal of $750, after the last campaign reached 2% of a $5,500 goal.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Planned the strategy and action plan in fall 2025 as co-treasurer, ahead of SOAR’s January launch.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Gathered alumni contacts, plus potential sponsors and advocates who could spread the word.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Led an ad-hoc outreach committee once the campaign went live, promoting it through Instagram, email and word of mouth.</span></li><li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Worked with our branding chair on the campaign graphics. She made them, and I suggested the photos, helped make the design decisions and gave feedback. We also made a promo video together. I starred in it, talking about being president and what the campaign would mean to us.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">With my co-treasurer, rallied our peers to spread the campaign to their friends and family.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">7</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Signed Kasama up for a YaleSOAR ad slot, so we appeared in the main campaign spread on Yale’s site.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Set a realistic goal of $750, after the last campaign reached 2% of a $5,500 goal.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Planned the strategy and action plan in fall 2025 as co-treasurer, ahead of SOAR’s January launch.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Gathered alumni contacts, plus potential sponsors and advocates who could spread the word.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Led an ad-hoc outreach committee once the campaign went live, promoting it through Instagram, email and word of mouth.</span></li><li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Worked with our branding chair on the campaign graphics. She made them, and I suggested the photos, helped make the design decisions and gave feedback. We also made a promo video together. I starred in it, talking about being president and what the campaign would mean to us.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">With my co-treasurer, rallied our peers to spread the campaign to their friends and family.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">7</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Signed Kasama up for a YaleSOAR ad slot, so we appeared in the main campaign spread on Yale’s site.</span></li>
 </ol>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">What it led to</h2>
-<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 18px; line-height: 1.7; color: #2E3850">The money helped fund Kasama’s trip to the Filipino Ivy League Conference at UPenn in February 2026, a trip I also led.</p>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">What it led to</h2>
+<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 16px; line-height: 1.7; color: #2E3850">The money helped fund Kasama’s trip to the Filipino Ivy League Conference at UPenn in February 2026, a trip I also led.</p>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px) 16px; box-sizing: border-box">
-<a href="kasama.html" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 26px clamp(20px, 5vw, 28px)">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4B5468">PART OF</span><span style="font-weight: 800; font-size: 22px; letter-spacing: -0.015em">Kasama: The Filipinx Club at Yale</span></span>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px) 16px; box-sizing: border-box">
+<a href="kasama.html" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 26px clamp(20px, 5vw, 28px); box-shadow: 0 0 0 1px #E1E5EC">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #4B5468">PART OF</span><span style="font-weight: 700; font-size: 18px; letter-spacing: -0.015em">Kasama: The Filipinx Club at Yale</span></span>
 <span style="font-size: 15px; font-weight: 700; color: #3A5BD9">See all 40 events in the archive →</span>
 </a>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px) 80px; box-sizing: border-box">
-<div style="background: #14213D; color: #FFFFFF; border-radius: 24px; padding: clamp(22px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<section style="max-width: 1140px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px) 48px; box-sizing: border-box">
+<div style="background: #14213D; color: #FFFFFF; border-radius: 14px; padding: clamp(22px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <svg aria-hidden="true" height="40" style="flex-shrink: 0" viewbox="0 0 24 24" width="40"><path d="M12 0 C12.5 8.2 13.3 10.9 18.5 12 C13.3 13.1 12.5 15.8 12 24 C11.5 15.8 10.7 13.1 5.5 12 C10.7 10.9 11.5 8.2 12 0 Z" fill="#F2C46D" transform="translate(-2 2) scale(0.8)"></path><path d="M12 0 C12.5 8.2 13.3 10.9 18.5 12 C13.3 13.1 12.5 15.8 12 24 C11.5 15.8 10.7 13.1 5.5 12 C10.7 10.9 11.5 8.2 12 0 Z" fill="#F2C46D" transform="translate(15 -1) scale(0.38)"></path><circle cx="20.5" cy="16" fill="#F2C46D" r="1.3"></circle><circle cx="4" cy="3.5" fill="#F2C46D" r="0.9"></circle></svg>
 <div style="flex: 1 1 min(100%, 500px); min-width: 0">
-<h2 style="margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Why it matters to me</h2>
-<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.65; color: #DDE3F0">This campaign was for FIL. We needed the money to get to the conference and celebrate with the other Ivy League Filipino clubs, and I helped make that happen.</p>
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.02em">Why it matters to me</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #DDE3F0">This campaign was for FIL. We needed the money to get to the conference and celebrate with the other Ivy League Filipino clubs, and I helped make that happen.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px">
 <span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #4B5B80">Fundraising</span>
 <span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #4B5B80">Budgeting</span>
@@ -134,7 +130,56 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 </div>
 </div>
 </section>
+<section id="contact" style="max-width: 1140px; margin: 0 auto; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); padding-bottom: 48px; box-sizing: border-box">
+<div style="border-top: 1px solid #D8DDE6; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.015em">Let’s work together.</h2>
+<p style="margin: 5px 0 0; font-size: 15px; line-height: 1.5; color: #4B5468">Summer 2027: strategy, operations, program or data roles.</p>
 </div>
-
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 11px 16px; border: 0; background: #14213D; color: #FFFFFF; border-radius: 8px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer" type="button">
+<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#C9D6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
+<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#A9DCCB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
+</button>
+<a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">LinkedIn</a>
+<a href="https://github.com/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">GitHub</a>
+<a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">Resume</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s);render()}}
+class Component extends DCLogic {
+  state = { copied: false };
+  copyEmail = async () => {
+    const email = 'matt.sareno@yale.edu';
+    let ok = true;
+    try { await navigator.clipboard.writeText(email); }
+    catch (e) {
+      // older browsers: copy through a hidden text box
+      const was = document.activeElement, box = document.createElement('textarea');
+      box.value = email; box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box); box.select();
+      ok = document.execCommand('copy');
+      box.remove(); if (was) was.focus({ preventScroll: true });
+    }
+    if (!ok) return;
+    this.setState({ copied: true });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+  renderVals() {
+    return { copyEmail: this.copyEmail, emailShow: this.state.copied ? 'hidden' : 'visible', copiedShow: this.state.copied ? 'visible' : 'hidden' };
+  }
+}
+const c=new Component(),q=s=>document.querySelectorAll(s);
+function render(){const v=c.renderVals(),f=t=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]);
+q('[data-if]').forEach(e=>{e.hidden=!v[e.dataset.if]});
+q('[data-bind]').forEach(e=>{for(const [a,t] of Object.entries(JSON.parse(e.dataset.bind)))e.setAttribute(a,f(t))});
+q('[data-click]').forEach(e=>{e.onclick=v[e.dataset.click]});
+q('[data-ref]').forEach(e=>{if(e.offsetParent&&!e.done){e.done=1;v[e.dataset.ref](e)}})}
+render();
+</script>
 </body>
 </html>

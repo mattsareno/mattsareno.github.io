@@ -26,26 +26,29 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 @keyframes spin{0%,78%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 @keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.45}}
 @media (prefers-reduced-motion:reduce){.bob:hover>span,.floaty,.spin,.twinkle{animation:none}.floaty,.lift{transition:none}.floaty:hover,.lift:hover{transform:none}}
-@media (max-width:640px){.hdr{position:static!important}.hdr header{padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}.nav{width:100%;box-sizing:border-box;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:13px!important;padding:4px!important}.nav a{padding:12px 9px!important}}
-@media (max-width:374px){.nav{font-size:12px!important}.nav a{padding:12px 6px!important}}
 @keyframes cardbob{0%{transform:translateY(0)}45%{transform:translateY(-11px)}75%{transform:translateY(-4px)}100%{transform:translateY(-7px)}}
 .card{transition:transform .35s ease,box-shadow .35s ease}
 @media (hover:hover){.card:hover{transform:translateY(-7px);animation:cardbob .7s ease-out;box-shadow:0 14px 28px rgba(20,33,61,.12)}}
 @media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;animation:none;transform:none}}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c{grid-column:span 2;display:flex;flex-direction:column;background:#FFFFFF;box-shadow:0 0 0 1px #E1E5EC;border-radius:12px;overflow:hidden}
+.c:nth-child(-n+2){grid-column:span 3}
+@media (max-width:760px){.c,.c:nth-child(-n+2){grid-column:1/-1}}
+.hdr{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.94);backdrop-filter:blur(8px)}
+@supports (animation-timeline:scroll()){.hdr{animation:edge linear both;animation-timeline:scroll();animation-range:0 60px}}
+@keyframes edge{from{box-shadow:0 1px 0 transparent}to{box-shadow:0 1px 0 #D8DDE6}}
+#contact{scroll-margin-top:90px}
+.q .nav{display:flex;gap:clamp(10px,3.2vw,28px);font-size:15px;font-weight:600}.q .nav a{padding:13px 0}
+@media (max-width:640px){.hdr.q{top:-44px}.q .nav{font-size:14px}}
+@media (max-width:374px){.q .nav{font-size:13px}}
 [hidden]{display:none!important}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}a:focus-visible,button:focus-visible{outline:3px solid #3A5BD9;outline-offset:3px}
 </style>
 </head>
 <body>
 <div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: #F6F7F9; width: 100%; box-sizing: border-box">
-<div class="hdr"><header style="max-width: 1140px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; box-sizing: border-box">
-<a href="index.html" style="font-weight: 800; font-size: 19px">Matt Sareno</a>
-<nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600; background: #FFFFFF; padding: 6px; border-radius: 999px">
-<a href="operations.html" style="padding: 10px 16px; border-radius: 999px">Operations</a>
-<a href="data.html" style="padding: 10px 16px; border-radius: 999px">Data</a>
-<a href="research.html" style="padding: 10px 16px; border-radius: 999px">Research</a>
-<a href="about.html" style="padding: 10px 16px; border-radius: 999px">About</a>
-<a href="#contact" style="padding: 10px 16px; border-radius: 999px; background: #14213D; color: #FFFFFF">Contact</a>
-</nav>
+<div class="hdr q"><header style="max-width: 1140px; margin: 0 auto; padding-top: 10px; padding-bottom: 10px; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; column-gap: 24px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-weight: 700; font-size: 16px; padding: 11px 0">Matt Sareno</a>
+<nav aria-label="Main" class="nav"><a href="operations.html">Operations</a><a href="data.html">Data</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
 </header></div>
 <section id="top" style="max-width: 1140px; margin: 0 auto; padding: clamp(24px, 5vw, 48px) clamp(20px, 5vw, 32px) clamp(48px, 7vw, 72px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 3 1 min(100%, 520px); min-width: 0">
@@ -64,66 +67,45 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 </div>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px) 88px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 28px">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 6vw, 36px); letter-spacing: -0.025em">Featured work</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px">
-<a class="card" href="kasama.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 16 / 10; background: #F7D692; position: relative; overflow: hidden"><img alt="Dancers and board members on stage at Barrio Fiesta 2026, under a chalkboard that says Pista sa Nayon" loading="lazy" src="assets/barrio-fiesta-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">OPERATIONS</span>
-<span style="font-weight: 700; font-size: 22px; letter-spacing: -0.015em; line-height: 1.25">Kasama: The Filipinx Club at Yale</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4B5468">Co-treasurer, then co-president: Barrio Fiesta for ~200 people, a $110 → $1,500 alumni campaign, and 40 events in the archive.</span>
-</div>
+<section style="max-width: 1140px; margin: 0 auto; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); padding-bottom: 52px; box-sizing: border-box">
+<h2 style="margin: 0 0 16px; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">Featured work</h2>
+<div class="g">
+<a class="c card" href="kasama.html">
+<div style="width: 100%; aspect-ratio: 16 / 8.5; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; position: relative; overflow: hidden"><img alt="Dancers and board members on stage at Barrio Fiesta 2026, under a chalkboard that says Pista sa Nayon" loading="lazy" src="assets/barrio-fiesta-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">OPERATIONS</span><span style="font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.3">Kasama: The Filipinx Club at Yale</span><span style="font-size: 14px; line-height: 1.55; color: #4B5468">Co-treasurer, then co-president: Barrio Fiesta for ~200 people, a $110 → $1,500 alumni campaign, and 40 events in the archive.</span></div>
 </a>
-<a class="card" href="head-counselor.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 16 / 10; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Matt and his co-head speaking to new students on stage during orientation" loading="lazy" src="assets/ois-stage.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">OPERATIONS</span>
-<span style="font-weight: 700; font-size: 22px; letter-spacing: -0.015em; line-height: 1.25">Head Counselor, international orientation</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4B5468">Led 24 counselors through orientation week for 100+ international students.</span>
-</div>
+<a class="c card" href="head-counselor.html">
+<div style="width: 100%; aspect-ratio: 16 / 8.5; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; position: relative; overflow: hidden"><img alt="Matt and his co-head speaking to new students on stage during orientation" loading="lazy" src="assets/ois-stage.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">OPERATIONS</span><span style="font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.3">Head Counselor, international orientation</span><span style="font-size: 14px; line-height: 1.55; color: #4B5468">Led 24 counselors through orientation week for 100+ international students.</span></div>
 </a>
-<a class="card" href="sierra-madre.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 16 / 10; overflow: hidden"><img alt="My map of forest loss in the Sierra Madre" loading="lazy" src="assets/sierra-card.jpg" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"/></div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E2F1EC; color: #1E6250">DATA</span>
-<span style="font-weight: 700; font-size: 22px; letter-spacing: -0.015em; line-height: 1.25">What satellites miss in the Sierra Madre</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4B5468">A visual essay comparing 25 years of satellite forest loss with what the news reports.</span>
-</div>
+<a class="c card" href="sierra-madre.html">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; position: relative; overflow: hidden"><img alt="My map of forest loss in the Sierra Madre" loading="lazy" src="assets/sierra-card.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #E2F1EC; color: #1E6250">DATA</span><span style="font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.3">What satellites miss in the Sierra Madre</span><span style="font-size: 14px; line-height: 1.55; color: #4B5468">A visual essay comparing 25 years of satellite forest loss with what the news reports.</span></div>
 </a>
-<a class="card" href="research.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 16 / 10; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; box-sizing: border-box"><svg aria-label="Line chart. The computer told the two groups apart 80.9% of the time, and still 70.7% of the time after its 2,000 most useful words were removed. Guessing would be 50%." font-family="Plus Jakarta Sans, sans-serif" role="img" style="display: block; width: 100%; height: 100%" viewbox="0 0 480 300"><text fill="#14213D" font-size="18" font-weight="800" x="20" y="33">It could still tell them apart</text><text fill="#4B5468" font-size="14" x="20" y="53">Accuracy, %</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="186.0" y2="186.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="191.0">60</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="142.0" y2="142.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="147.0">70</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="98.0" y2="98.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="103.0">80</text><line stroke="#5F687B" stroke-dasharray="5 5" stroke-width="1.5" x1="44" x2="458" y1="230.0" y2="230.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="235.0">50</text><text fill="#4B5468" font-size="14" text-anchor="end" x="458" y="222.0">Just guessing</text><polyline fill="none" points="62.0,94.0 125.0,102.4 188.0,105.0 251.0,107.7 314.0,116.5 377.0,126.6 440.0,138.9" stroke="#3A5BD9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="62.0" cy="94.0" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="62.0" y="270">0</text><circle cx="125.0" cy="102.4" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="125.0" y="270">50</text><circle cx="188.0" cy="105.0" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="188.0" y="270">100</text><circle cx="251.0" cy="107.7" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="251.0" y="270">250</text><circle cx="314.0" cy="116.5" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="314.0" y="270">500</text><circle cx="377.0" cy="126.6" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="377.0" y="270">1,000</text><circle cx="440.0" cy="138.9" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="440.0" y="270">2,000</text><text fill="#14213D" font-size="17" font-weight="800" text-anchor="middle" x="62.0" y="81.0">81%</text><text fill="#14213D" font-size="17" font-weight="800" text-anchor="middle" x="440.0" y="125.9">71%</text><text fill="#4B5468" font-size="14" text-anchor="middle" x="251.0" y="289">Number of top words taken away</text></svg></div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FBEFD6; color: #7A5410">RESEARCH</span>
-<span style="font-weight: 700; font-size: 22px; letter-spacing: -0.015em; line-height: 1.25">How Wikipedia writes about race</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4B5468">2,275 matched pairs of biographies, compared with classifiers and word embeddings. With Angel Hu.</span>
-</div>
+<a class="c card" href="research.html">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; position: relative; overflow: hidden"><div style="position: absolute; inset: 0"><svg aria-label="Line chart. The computer told the two groups apart 80.9% of the time, and still 70.7% of the time after its 2,000 most useful words were removed. Guessing would be 50%." font-family="Plus Jakarta Sans, sans-serif" role="img" style="display: block; width: 100%; height: 100%" viewbox="0 0 480 300"><text fill="#14213D" font-size="18" font-weight="800" x="20" y="33">It could still tell them apart</text><text fill="#4B5468" font-size="14" x="20" y="53">Accuracy, %</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="186.0" y2="186.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="191.0">60</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="142.0" y2="142.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="147.0">70</text><line stroke="#E4E8F0" stroke-width="1" x1="44" x2="458" y1="98.0" y2="98.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="103.0">80</text><line stroke="#5F687B" stroke-dasharray="5 5" stroke-width="1.5" x1="44" x2="458" y1="230.0" y2="230.0"></line><text fill="#4B5468" font-size="14" text-anchor="end" x="36" y="235.0">50</text><text fill="#4B5468" font-size="14" text-anchor="end" x="458" y="222.0">Just guessing</text><polyline fill="none" points="62.0,94.0 125.0,102.4 188.0,105.0 251.0,107.7 314.0,116.5 377.0,126.6 440.0,138.9" stroke="#3A5BD9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><circle cx="62.0" cy="94.0" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="62.0" y="270">0</text><circle cx="125.0" cy="102.4" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="125.0" y="270">50</text><circle cx="188.0" cy="105.0" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="188.0" y="270">100</text><circle cx="251.0" cy="107.7" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="251.0" y="270">250</text><circle cx="314.0" cy="116.5" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="314.0" y="270">500</text><circle cx="377.0" cy="126.6" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="377.0" y="270">1,000</text><circle cx="440.0" cy="138.9" fill="#3A5BD9" r="5.5" stroke="#FFFFFF" stroke-width="2"></circle><text fill="#4B5468" font-size="14" text-anchor="middle" x="440.0" y="270">2,000</text><text fill="#14213D" font-size="17" font-weight="800" text-anchor="middle" x="62.0" y="81.0">81%</text><text fill="#14213D" font-size="17" font-weight="800" text-anchor="middle" x="440.0" y="125.9">71%</text><text fill="#4B5468" font-size="14" text-anchor="middle" x="251.0" y="289">Number of top words taken away</text></svg></div></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FBEFD6; color: #7A5410">RESEARCH</span><span style="font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.3">How Wikipedia writes about race</span><span style="font-size: 14px; line-height: 1.55; color: #4B5468">2,275 matched pairs of biographies, compared with classifiers and word embeddings. With Angel Hu.</span></div>
 </a>
-<a class="card" href="research.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 16 / 10; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; box-sizing: border-box"><img alt="Two scatter plots of 756 voice recordings, each shrunk down to two numbers. Recordings from people with Parkinson’s and healthy people overlap but don’t fully mix." loading="lazy" src="assets/parkinsons-voices.png" style="display: block; width: 100%; height: 100%; object-fit: contain"/></div>
-<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FBEFD6; color: #7A5410">RESEARCH</span>
-<span style="font-weight: 700; font-size: 22px; letter-spacing: -0.015em; line-height: 1.25">Hearing Parkinson’s in a voice</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4B5468">Compared a simple method with a neural net for compressing voice data. With Andrea Loza Vargas and Ananya Vuppala.</span>
-</div>
+<a class="c card" href="research.html">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: #FFFFFF; border-bottom: 1px solid #E4E8F0; position: relative; overflow: hidden"><img alt="Two scatter plots of 756 voice recordings, each shrunk down to two numbers. Recordings from people with Parkinson’s and healthy people overlap but don’t fully mix." loading="lazy" src="assets/parkinsons-voices.png" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"/></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FBEFD6; color: #7A5410">RESEARCH</span><span style="font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.3">Hearing Parkinson’s in a voice</span><span style="font-size: 14px; line-height: 1.55; color: #4B5468">Compared a simple method with a neural net for compressing voice data. With Andrea Loza Vargas and Ananya Vuppala.</span></div>
 </a>
 </div>
 </section>
-<section id="contact" style="max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px) 80px; box-sizing: border-box">
-<div style="background: #14213D; color: #FFFFFF; border-radius: 24px; padding: clamp(22px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: center">
-<div style="flex: 1 1 420px">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 6vw, 38px); letter-spacing: -0.03em">Let’s work together.</h2>
-<p style="margin: 10px 0 0; font-size: 17px; color: #C9D1E3">Summer 2027: strategy, operations, program or data roles.</p>
+<section id="contact" style="max-width: 1140px; margin: 0 auto; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); padding-bottom: 48px; box-sizing: border-box">
+<div style="border-top: 1px solid #D8DDE6; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.015em">Let’s work together.</h2>
+<p style="margin: 5px 0 0; font-size: 15px; line-height: 1.5; color: #4B5468">Summer 2027: strategy, operations, program or data roles.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 14px 22px; border: 0; background: #FFFFFF; color: #14213D; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer" type="button">
-<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#3A5BD9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
-<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#1E6250" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 11px 16px; border: 0; background: #14213D; color: #FFFFFF; border-radius: 8px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer" type="button">
+<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#C9D6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
+<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#A9DCCB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
 </button>
-<a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 14px 22px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px" target="_blank">LinkedIn</a>
-<a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 14px 22px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px" target="_blank">Resume</a>
+<a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">LinkedIn</a>
+<a href="https://github.com/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">GitHub</a>
+<a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">Resume</a>
 </div>
 </div>
 </section>

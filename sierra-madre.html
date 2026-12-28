@@ -14,45 +14,41 @@
 <style>
 body{margin:0;background:#F6F7F9}
 a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
-@media (max-width:640px){.hdr{position:static!important}.hdr header{padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}.nav{width:100%;box-sizing:border-box;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:13px!important;padding:4px!important}.nav a{padding:12px 9px!important}}
-@media (max-width:374px){.nav{font-size:12px!important}.nav a{padding:12px 6px!important}}
-.wash,.band{position:absolute;z-index:-1;left:50%;translate:-50% 0;width:100vw;overflow:hidden}
-.wash{top:0;border-radius:0 0 50% 50% / 0 0 clamp(36px,8vw,110px) clamp(36px,8vw,110px)}
-.band{bottom:0;border-radius:50% 50% 0 0 / clamp(36px,8vw,110px) clamp(36px,8vw,110px) 0 0}
-.blob{position:absolute;z-index:-1;border-radius:50%}
-.wash .blob{width:clamp(180px,40vw,620px);aspect-ratio:1;right:max(-9vw,-150px);top:-110px;z-index:0}
-.hs{width:clamp(70px,13vw,176px);height:auto;right:clamp(14px,8vw,150px);top:clamp(16px,5vw,64px)}
-@media (max-width:640px){.wash .blob{top:-62px;right:-58px;width:176px}.hs{width:66px;right:14px;top:14px}.h1star{display:none}}
 @media (max-width:640px){.smhero{aspect-ratio:4/5!important}}
+.hdr{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.94);backdrop-filter:blur(8px)}
+@supports (animation-timeline:scroll()){.hdr{animation:edge linear both;animation-timeline:scroll();animation-range:0 60px}}
+@keyframes edge{from{box-shadow:0 1px 0 transparent}to{box-shadow:0 1px 0 #D8DDE6}}
+#contact{scroll-margin-top:90px}
+.q .nav{display:flex;gap:clamp(10px,3.2vw,28px);font-size:15px;font-weight:600}.q .nav a{padding:13px 0}
+@media (max-width:640px){.hdr.q{top:-44px}.q .nav{font-size:14px}}
+@media (max-width:374px){.q .nav{font-size:13px}}
+.q .nav a.on{color:#3A5BD9;box-shadow:inset 0 -2px 0 #3A5BD9}
+/* soft color at the top; the menu picks up its background as you scroll */
+.hdr{background:rgba(246,247,249,.62)}
+@supports (animation-timeline:scroll()){.hdr{background:transparent;backdrop-filter:none;animation:tintbar linear both;animation-timeline:scroll();animation-range:0 90px}}
+@keyframes tintbar{from{background:rgba(246,247,249,0);backdrop-filter:blur(0);box-shadow:0 1px 0 transparent}to{background:rgba(246,247,249,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 #D8DDE6}}
 [hidden]{display:none!important}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}a:focus-visible,button:focus-visible{outline:3px solid #3A5BD9;outline-offset:3px}
 </style>
 </head>
 <body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
-<div class="hdr" style="position: sticky; top: 0; z-index: 10; background: #F6F7F9; border-bottom: 1px solid #E3E7EE">
-<header style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; box-sizing: border-box">
-<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap"><a href="index.html" style="font-weight: 800; font-size: 19px">Matt Sareno</a><a data-back="" href="data.html" style="font-size: 14px; font-weight: 600; color: #4B5468; padding: 8px 14px; background: #FFFFFF; border-radius: 999px">← Data</a></div>
-<nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600; background: #FFFFFF; padding: 6px; border-radius: 999px">
-<a href="operations.html" style="padding: 10px 16px; border-radius: 999px">Operations</a>
-<a href="data.html" style="padding: 10px 16px; border-radius: 999px; background: #E2F1EC">Data</a>
-<a href="research.html" style="padding: 10px 16px; border-radius: 999px">Research</a>
-<a href="about.html" style="padding: 10px 16px; border-radius: 999px">About</a>
-<a href="index.html#contact" style="padding: 10px 16px; border-radius: 999px; background: #14213D; color: #FFFFFF">Contact</a>
-</nav>
-</header>
-</div>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box; position: relative"><div class="wash" style="background: #D3E9E3; bottom: 190px"></div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; margin-top: 12px">
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: linear-gradient(#D3E9E3 0, #D3E9E3 50px, #F6F7F9 480px) no-repeat, #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
+<div class="hdr q"><header style="max-width: 1140px; margin: 0 auto; padding-top: 10px; padding-bottom: 10px; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; column-gap: 24px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-weight: 700; font-size: 16px; padding: 11px 0">Matt Sareno</a>
+<nav aria-label="Main" class="nav"><a href="operations.html">Operations</a><a class="on" href="data.html">Data</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+</header></div>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box; position: relative">
+<a data-back="" href="data.html" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 600; color: #4B5468">← Data</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; margin-top: 4px">
 <div style="flex: 3 1 min(100%, 560px); min-width: 0">
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #1E6250">DATA</span>
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410">COMMUNITY</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #1E6250; box-shadow: 0 0 0 1px #E1E5EC">DATA</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410; box-shadow: 0 0 0 1px #E1E5EC">COMMUNITY</span>
 </div>
-<h1 style="margin: 18px 0 0; font-weight: 800; font-size: clamp(36px, 8vw, 60px); line-height: 1.02; letter-spacing: -0.035em">What satellites miss in the Sierra Madre</h1>
-<p style="margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: #4B5468; max-width: 680px">Satellites say the forest is being farmed. The news says it’s being taken apart. Only one of those stories makes it onto the map.</p>
+<h1 style="margin: 18px 0 0; font-weight: 800; font-size: clamp(31px, 7.5vw, 46px); line-height: 1.02; letter-spacing: -0.035em">What satellites miss in the Sierra Madre</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5; color: #4B5468; max-width: 680px">Satellites say the forest is being farmed. The news says it’s being taken apart. Only one of those stories makes it onto the map.</p>
 </div>
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
-<div aria-label="This project sits where data and community overlap" role="img" style="position: relative; width: 150px; height: 140px">
+<div aria-label="This project sits where data and community overlap" role="img" style="position: relative; width: 150px; height: 140px; zoom: .78">
 <span style="position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; background: #3A5BD9; opacity: 0.2"></span>
 <span style="position: absolute; right: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; background: #8FC1B5"></span>
 <span style="position: absolute; left: 33px; bottom: 0; width: 84px; height: 84px; border-radius: 50%; background: #F2C46D; opacity: 0.9"></span>
@@ -61,66 +57,66 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 <span style="font-size: 12px; font-weight: 600; color: #4B5468">Data × Community</span>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 16px; overflow: hidden; margin-top: 36px">
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">ROLE</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Solo: research, data, design, build</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">CONTEXT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">HSHM 4490 Critical Data Visualization, Fall 2026</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">TOOLS</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">ArcGIS Pro, Illustrator, Google Earth, HTML/JS</p></div>
-<a href="https://mattsareno.github.io/sierra-madre/" rel="noopener" style="background: #14213D; color: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center" target="_blank"><span style="font-size: 12px; font-weight: 700; color: #C9D1E3">LIVE PROJECT</span><span style="margin-top: 6px; font-size: 15px; font-weight: 700">Read the essay →</span></a>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 12px; overflow: hidden; margin-top: 24px">
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">ROLE</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Solo: research, data, design, build</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">CONTEXT</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">HSHM 4490 Critical Data Visualization, Fall 2026</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #4B5468">TOOLS</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">ArcGIS Pro, Illustrator, Google Earth, HTML/JS</p></div>
+<a href="https://mattsareno.github.io/sierra-madre/" rel="noopener" style="background: #14213D; color: #FFFFFF; padding: 13px 16px; display: flex; flex-direction: column; justify-content: center" target="_blank"><span style="font-size: 12px; font-weight: 700; color: #C9D1E3">LIVE PROJECT</span><span style="margin-top: 6px; font-size: 15px; font-weight: 700">Read the essay →</span></a>
 </div>
-<div class="smhero" style="width: 100%; aspect-ratio: 2; margin-top: 28px; border-radius: 24px; overflow: hidden; background: #F3F0E7"><img alt="My map of forest loss in the Sierra Madre from 2001 to 2025, with a close-up and a legend. Most loss is on the western edge, which faces the farm valleys." src="assets/sierra-map-labeled.jpg" style="width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block"/></div>
+<div class="smhero" style="width: 100%; aspect-ratio: 2; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #F3F0E7"><img alt="My map of forest loss in the Sierra Madre from 2001 to 2025, with a close-up and a legend. Most loss is on the western edge, which faces the farm valleys." src="assets/sierra-map-labeled.jpg" style="width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block"/></div>
 </section>
 <section style="max-width: 1140px; margin: 0 auto; padding: 8px clamp(20px, 5vw, 32px) 40px; box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC">
 <svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>
-<p style="margin: 0; font-size: 17px; line-height: 1.5"><strong style="font-weight: 800">~79,000 hectares</strong> of tree cover lost since 2001, mapped year by year.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 700">~79,000 hectares</strong> of tree cover lost since 2001, mapped year by year.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC">
 <svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#8FC1B5" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>
-<p style="margin: 0; font-size: 17px; line-height: 1.5">Farmland and kaingin, the satellite’s top cause (82%), appear in <strong style="font-weight: 800">0 of 52</strong> news events.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Farmland and kaingin, the satellite’s top cause (82%), appear in <strong style="font-weight: 700">0 of 52</strong> news events.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; gap: 14px; align-items: flex-start">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 26px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 0 0 1px #E1E5EC">
 <svg aria-hidden="true" height="20" style="flex-shrink: 0; margin-top: 3px" viewbox="0 0 24 24" width="20"><polygon fill="#F2C46D" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>
-<p style="margin: 0; font-size: 17px; line-height: 1.5">A finished interactive essay with <strong style="font-weight: 800">8 graphics</strong> and <strong style="font-weight: 800">18 sources</strong>.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">A finished interactive essay with <strong style="font-weight: 700">8 graphics</strong> and <strong style="font-weight: 700">18 sources</strong>.</p>
 </div>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">The problem</h2>
-<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 18px; line-height: 1.7; color: #2E3850">Satellite data is the default way to measure forest loss because it’s free, global and consistent. But it only sees whether 30-meter squares of canopy were cleared, not who cleared them, why, or who lived there. I wanted to see what that leaves out in the Sierra Madre, the Philippines’ largest remaining forest.</p>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">The problem</h2>
+<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 16px; line-height: 1.7; color: #2E3850">Satellite data is the default way to measure forest loss because it’s free, global and consistent. But it only sees whether 30-meter squares of canopy were cleared, not who cleared them, why, or who lived there. I wanted to see what that leaves out in the Sierra Madre, the Philippines’ largest remaining forest.</p>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">What I did</h2>
+<section style="max-width: 1140px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">What I did</h2>
 <ol style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Mapped 25 years of satellite-measured tree-cover loss in ArcGIS Pro and attributed causes using WRI / Google DeepMind drivers data.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Reconciled three conflicting yearly estimates: satellite ~3,300 ha, Haribon ~9,000, DENR ~13,400, and showed the gap visually.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Hand-coded 52 news events (2001–2025) into the same categories as the satellite data, creating a second “ledger” to compare against.</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Zoomed into the Kaliwa Dam: a 2005–2026 before/after from Google Earth, a permit-vs-consent timeline, and how many households were reported affected (15 families to 1,465 households, depending on the source).</span></li>
-<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="font-size: 17px; line-height: 1.6; color: #2E3850">Built it all as a scrolling web story with interactive graphics.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Mapped 25 years of satellite-measured tree-cover loss in ArcGIS Pro and attributed causes using WRI / Google DeepMind drivers data.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Reconciled three conflicting yearly estimates: satellite ~3,300 ha, Haribon ~9,000, DENR ~13,400, and showed the gap visually.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Hand-coded 52 news events (2001–2025) into the same categories as the satellite data, creating a second “ledger” to compare against.</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Zoomed into the Kaliwa Dam: a 2005–2026 before/after from Google Earth, a permit-vs-consent timeline, and how many households were reported affected (15 families to 1,465 households, depending on the source).</span></li>
+<li style="display: flex; gap: 16px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #14213D; color: #FFFFFF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span><span style="font-size: 16px; line-height: 1.6; color: #2E3850">Built it all as a scrolling web story with interactive graphics.</span></li>
 </ol>
 </section>
 <section style="max-width: 1140px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 32px) clamp(20px, 5vw, 32px); box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
 <figure style="margin: 0">
-<div style="width: 100%; min-height: 100%; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; padding: 24px clamp(18px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 22px"><div><p style="margin: 0; font-weight: 800; font-size: 17px; color: #14213D">What the satellite counts</p><p style="margin: 2px 0 10px; font-size: 13px; color: #4B5468">Share of forest lost, 2001–2024</p><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: 14px; color: #14213D"><span>Farmland</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 77.5%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">52%</span></span><span>Kaingin</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 44.7%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">30%</span></span><span>Logging</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 14.9%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">10%</span></span><span>Other</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 11.9%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">8%</span></span></div></div><div><p style="margin: 0; font-weight: 800; font-size: 17px; color: #14213D">What the news reports</p><p style="margin: 2px 0 10px; font-size: 13px; color: #4B5468">Share of 52 events, 2001–2025</p><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: 14px; color: #14213D"><span>Logging</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 59.6%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">40%</span></span><span>Infrastructure</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 43.2%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">29%</span></span><span>Mining</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 25.3%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">17%</span></span><span>Other</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20.9%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">14%</span></span></div></div><p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 700; color: #14213D">Farmland and kaingin show up in 0 of the 52 news events.</p></div>
+<div style="width: 100%; min-height: 100%; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; padding: 24px clamp(18px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 22px; box-shadow: 0 0 0 1px #E1E5EC"><div><p style="margin: 0; font-weight: 700; font-size: 16px; color: #14213D">What the satellite counts</p><p style="margin: 2px 0 10px; font-size: 13px; color: #4B5468">Share of forest lost, 2001–2024</p><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: 14px; color: #14213D"><span>Farmland</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 77.5%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">52%</span></span><span>Kaingin</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 44.7%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">30%</span></span><span>Logging</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 14.9%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">10%</span></span><span>Other</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 11.9%; height: 16px; border-radius: 0 4px 4px 0; background: #1E6250; flex-shrink: 0"></span><span style="font-weight: 700">8%</span></span></div></div><div><p style="margin: 0; font-weight: 700; font-size: 16px; color: #14213D">What the news reports</p><p style="margin: 2px 0 10px; font-size: 13px; color: #4B5468">Share of 52 events, 2001–2025</p><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: 14px; color: #14213D"><span>Logging</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 59.6%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">40%</span></span><span>Infrastructure</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 43.2%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">29%</span></span><span>Mining</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 25.3%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">17%</span></span><span>Other</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 20.9%; height: 16px; border-radius: 0 4px 4px 0; background: #D79A2B; flex-shrink: 0"></span><span style="font-weight: 700">14%</span></span></div></div><p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 700; color: #14213D">Farmland and kaingin show up in 0 of the 52 news events.</p></div>
 <figcaption style="margin-top: 10px; font-size: 14px; color: #4B5468">What the satellite counts vs. what the news reports.</figcaption>
 </figure>
 <figure style="margin: 0">
-<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img alt="The Kaliwa Dam area in 2005, mostly forest" loading="lazy" src="assets/kaliwa-2005.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/><img alt="The same area in 2026, with a new road and cleared land" loading="lazy" src="assets/kaliwa-2026.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
+<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px"><img alt="The Kaliwa Dam area in 2005, mostly forest" loading="lazy" src="assets/kaliwa-2005.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/><img alt="The same area in 2026, with a new road and cleared land" loading="lazy" src="assets/kaliwa-2026.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
 <figcaption style="margin-top: 10px; font-size: 14px; color: #4B5468">The Kaliwa Dam area in 2005 (top) and 2026 (bottom). Imagery: Google Earth, Maxar Technologies, GeoEye.</figcaption>
 </figure>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
-<h2 style="flex: 1 1 220px; margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">What I found</h2>
-<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 18px; line-height: 1.7; color: #2E3850">The two ledgers barely overlap. Most loss happens on the western edge, where almost nothing is reported; most reporting is around Kaliwa, where the satellite sees little. Neither source is wrong. They’re measuring different things, and decisions based on only one of them miss half the story.</p>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 220px; margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">What I found</h2>
+<p style="flex: 3 1 min(100%, 560px); min-width: 0; margin: 0; font-size: 16px; line-height: 1.7; color: #2E3850">The two ledgers barely overlap. Most loss happens on the western edge, where almost nothing is reported; most reporting is around Kaliwa, where the satellite sees little. Neither source is wrong. They’re measuring different things, and decisions based on only one of them miss half the story.</p>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px) 80px; box-sizing: border-box">
-<div style="background: #14213D; color: #FFFFFF; border-radius: 24px; padding: clamp(22px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<section style="max-width: 1140px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px) 48px; box-sizing: border-box">
+<div style="background: #14213D; color: #FFFFFF; border-radius: 14px; padding: clamp(22px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <svg aria-hidden="true" height="40" style="flex-shrink: 0" viewbox="0 0 24 24" width="40"><path d="M12 0 C12.5 8.2 13.3 10.9 18.5 12 C13.3 13.1 12.5 15.8 12 24 C11.5 15.8 10.7 13.1 5.5 12 C10.7 10.9 11.5 8.2 12 0 Z" fill="#F2C46D" transform="translate(-2 2) scale(0.8)"></path><path d="M12 0 C12.5 8.2 13.3 10.9 18.5 12 C13.3 13.1 12.5 15.8 12 24 C11.5 15.8 10.7 13.1 5.5 12 C10.7 10.9 11.5 8.2 12 0 Z" fill="#F2C46D" transform="translate(15 -1) scale(0.38)"></path><circle cx="20.5" cy="16" fill="#F2C46D" r="1.3"></circle><circle cx="4" cy="3.5" fill="#F2C46D" r="0.9"></circle></svg>
 <div style="flex: 1 1 min(100%, 500px); min-width: 0">
-<h2 style="margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Why it matters to me</h2>
-<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.65; color: #DDE3F0">Deforestation is a serious, long-running problem in the Philippines, where I’m from. I’ve been advocating for climate action and environmental protection, so this project was personal.</p>
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.02em">Why it matters to me</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #DDE3F0">Deforestation is a serious, long-running problem in the Philippines, where I’m from. I’ve been advocating for climate action and environmental protection, so this project was personal.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px">
 <span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #4B5B80">GIS</span>
 <span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #4B5B80">Reconciling sources</span>
@@ -131,7 +127,56 @@ a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
 </div>
 </div>
 </section>
+<section id="contact" style="max-width: 1140px; margin: 0 auto; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); padding-bottom: 48px; box-sizing: border-box">
+<div style="border-top: 1px solid #D8DDE6; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.015em">Let’s work together.</h2>
+<p style="margin: 5px 0 0; font-size: 15px; line-height: 1.5; color: #4B5468">Summer 2027: strategy, operations, program or data roles.</p>
 </div>
-<script>(()=>{const b=document.querySelector('[data-back]'),r=document.referrer;if(!r)return;const u=new URL(r);if(u.origin===location.origin&&u.pathname.replace('index.html','')===location.pathname.replace(/[^/]*$/,'')){b.href='index.html';b.textContent='← All work'}})()</script>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 11px 16px; border: 0; background: #14213D; color: #FFFFFF; border-radius: 8px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer" type="button">
+<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#C9D6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
+<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#A9DCCB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
+</button>
+<a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">LinkedIn</a>
+<a href="https://github.com/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">GitHub</a>
+<a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">Resume</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s);render()}}
+class Component extends DCLogic {
+  state = { copied: false };
+  copyEmail = async () => {
+    const email = 'matt.sareno@yale.edu';
+    let ok = true;
+    try { await navigator.clipboard.writeText(email); }
+    catch (e) {
+      // older browsers: copy through a hidden text box
+      const was = document.activeElement, box = document.createElement('textarea');
+      box.value = email; box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box); box.select();
+      ok = document.execCommand('copy');
+      box.remove(); if (was) was.focus({ preventScroll: true });
+    }
+    if (!ok) return;
+    this.setState({ copied: true });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+  renderVals() {
+    return { copyEmail: this.copyEmail, emailShow: this.state.copied ? 'hidden' : 'visible', copiedShow: this.state.copied ? 'visible' : 'hidden' };
+  }
+}
+const c=new Component(),q=s=>document.querySelectorAll(s);
+function render(){const v=c.renderVals(),f=t=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]);
+q('[data-if]').forEach(e=>{e.hidden=!v[e.dataset.if]});
+q('[data-bind]').forEach(e=>{for(const [a,t] of Object.entries(JSON.parse(e.dataset.bind)))e.setAttribute(a,f(t))});
+q('[data-click]').forEach(e=>{e.onclick=v[e.dataset.click]});
+q('[data-ref]').forEach(e=>{if(e.offsetParent&&!e.done){e.done=1;v[e.dataset.ref](e)}})}
+render();
+</script><script>(()=>{const b=document.querySelector('[data-back]'),r=document.referrer;if(!r)return;const u=new URL(r);if(u.origin===location.origin&&u.pathname.replace('index.html','')===location.pathname.replace(/[^/]*$/,'')){b.href='index.html';b.textContent='← All work'}})()</script>
 </body>
 </html>

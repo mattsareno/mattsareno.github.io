@@ -14,467 +14,512 @@
 <style>
 body{margin:0;background:#F6F7F9}
 a{color:#14213D;text-decoration:none}a:hover{color:#3A5BD9}
-@media (max-width:640px){.hdr{position:static!important}.hdr header{padding-top:14px!important;padding-bottom:14px!important;gap:12px!important}.nav{width:100%;box-sizing:border-box;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:13px!important;padding:4px!important}.nav a{padding:12px 9px!important}}
-@media (max-width:374px){.nav{font-size:12px!important}.nav a{padding:12px 6px!important}}
 @media (max-width:640px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.arch article>div:last-child{padding:12px 12px 16px!important}.arch h3{font-size:15px!important;overflow-wrap:anywhere}.arch p{font-size:13px!important}}
-.wash,.band{position:absolute;z-index:-1;left:50%;translate:-50% 0;width:100vw;overflow:hidden}
-.wash{top:0;border-radius:0 0 50% 50% / 0 0 clamp(36px,8vw,110px) clamp(36px,8vw,110px)}
-.band{bottom:0;border-radius:50% 50% 0 0 / clamp(36px,8vw,110px) clamp(36px,8vw,110px) 0 0}
-.blob{position:absolute;z-index:-1;border-radius:50%}
-.wash .blob{width:clamp(180px,40vw,620px);aspect-ratio:1;right:max(-9vw,-150px);top:-110px;z-index:0}
-.hs{width:clamp(70px,13vw,176px);height:auto;right:clamp(14px,8vw,150px);top:clamp(16px,5vw,64px)}
-@media (max-width:640px){.wash .blob{top:-62px;right:-58px;width:176px}.hs{width:66px;right:14px;top:14px}.h1star{display:none}}
 @keyframes cardbob{0%{transform:translateY(0)}45%{transform:translateY(-11px)}75%{transform:translateY(-4px)}100%{transform:translateY(-7px)}}
 .card{transition:transform .35s ease,box-shadow .35s ease}
-@media (hover:hover){.card:hover{transform:translateY(-7px);animation:cardbob .7s ease-out;box-shadow:0 14px 28px rgba(20,33,61,.12)}}
+@media (hover:hover){.card:hover{transform:translateY(-7px);animation:cardbob .7s ease-out;box-shadow:0 0 0 1px #E1E5EC,0 14px 28px rgba(20,33,61,.12)!important}}
 @media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;animation:none;transform:none}}
+.hdr{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.94);backdrop-filter:blur(8px)}
+@supports (animation-timeline:scroll()){.hdr{animation:edge linear both;animation-timeline:scroll();animation-range:0 60px}}
+@keyframes edge{from{box-shadow:0 1px 0 transparent}to{box-shadow:0 1px 0 #D8DDE6}}
+#contact{scroll-margin-top:90px}
+.q .nav{display:flex;gap:clamp(10px,3.2vw,28px);font-size:15px;font-weight:600}.q .nav a{padding:13px 0}
+@media (max-width:640px){.hdr.q{top:-44px}.q .nav{font-size:14px}}
+@media (max-width:374px){.q .nav{font-size:13px}}
+.q .nav a.on{color:#3A5BD9;box-shadow:inset 0 -2px 0 #3A5BD9}
+/* soft color at the top; the menu picks up its background as you scroll */
+.hdr{background:rgba(246,247,249,.62)}
+@supports (animation-timeline:scroll()){.hdr{background:transparent;backdrop-filter:none;animation:tintbar linear both;animation-timeline:scroll();animation-range:0 90px}}
+@keyframes tintbar{from{background:rgba(246,247,249,0);backdrop-filter:blur(0);box-shadow:0 1px 0 transparent}to{background:rgba(246,247,249,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 #D8DDE6}}
 [hidden]{display:none!important}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}a:focus-visible,button:focus-visible{outline:3px solid #3A5BD9;outline-offset:3px}
 </style>
 </head>
 <body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
-<div class="hdr" style="position: sticky; top: 0; z-index: 10; background: #F6F7F9; border-bottom: 1px solid #E3E7EE">
-<header style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; box-sizing: border-box">
-<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap"><a href="index.html" style="font-weight: 800; font-size: 19px">Matt Sareno</a><a data-back="" href="operations.html" style="font-size: 14px; font-weight: 600; color: #4B5468; padding: 8px 14px; background: #FFFFFF; border-radius: 999px">← Operations</a></div>
-<nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 15px; font-weight: 600; background: #FFFFFF; padding: 6px; border-radius: 999px">
-<a href="operations.html" style="padding: 10px 16px; border-radius: 999px; background: #E6EBFB">Operations</a>
-<a href="data.html" style="padding: 10px 16px; border-radius: 999px">Data</a>
-<a href="research.html" style="padding: 10px 16px; border-radius: 999px">Research</a>
-<a href="about.html" style="padding: 10px 16px; border-radius: 999px">About</a>
-<a href="index.html#contact" style="padding: 10px 16px; border-radius: 999px; background: #14213D; color: #FFFFFF">Contact</a>
-</nav>
-</header>
+<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #14213D; background: linear-gradient(#DCE6FC 0, #DCE6FC 50px, #F6F7F9 480px) no-repeat, #F6F7F9; width: 100%; box-sizing: border-box; overflow-x: clip; isolation: isolate">
+<div class="hdr q"><header style="max-width: 1140px; margin: 0 auto; padding-top: 10px; padding-bottom: 10px; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; column-gap: 24px; justify-content: space-between; align-items: center">
+<a href="index.html" style="font-weight: 700; font-size: 16px; padding: 11px 0">Matt Sareno</a>
+<nav aria-label="Main" class="nav"><a class="on" href="operations.html">Operations</a><a href="data.html">Data</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+</header></div>
+<section style="max-width: 1140px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 32px) clamp(20px, 5vw, 32px); box-sizing: border-box; position: relative">
+<a data-back="" href="operations.html" style="display: inline-block; padding: 10px 0; font-size: 14px; font-weight: 600; color: #4B5468">← Operations</a>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px">
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #2A44B0; box-shadow: 0 0 0 1px #E1E5EC">OPERATIONS</span>
+<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410; box-shadow: 0 0 0 1px #E1E5EC">COMMUNITY</span>
 </div>
-<section style="max-width: 1140px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 32px) clamp(20px, 5vw, 32px); box-sizing: border-box; position: relative"><div class="wash" style="background: #FCEBC5; bottom: 150px"></div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px">
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #2A44B0">OPERATIONS</span>
-<span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #7A5410">COMMUNITY</span>
-</div>
-<h1 style="margin: 16px 0 0; font-weight: 800; font-size: clamp(48px, 9vw, 72px); line-height: 1; letter-spacing: -0.04em">Kasama</h1>
-<p style="margin: 10px 0 0; font-size: 20px; font-weight: 600; color: #4B5468">The Filipinx Club at Yale</p>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 32px; align-items: center">
-<div style="flex: 1 1 min(100%, 460px); min-width: 0; aspect-ratio: 16 / 10; border-radius: 24px; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama’s board in the snow at Yale, all with a hand on their chin" src="assets/kasama-board.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<h1 style="margin: 16px 0 0; font-weight: 800; font-size: clamp(40px, 10vw, 60px); line-height: 1; letter-spacing: -0.04em">Kasama</h1>
+<p style="margin: 10px 0 0; font-size: 17px; font-weight: 600; color: #4B5468">The Filipinx Club at Yale</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; align-items: center">
+<div style="flex: 1 1 min(100%, 460px); min-width: 0; aspect-ratio: 16 / 10; border-radius: 14px; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama’s board in the snow at Yale, all with a hand on their chin" src="assets/kasama-board.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="flex: 1 1 min(100%, 400px); min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-size: 19px; line-height: 1.65; color: #2E3850">Kasama is Yale’s Filipino student club, with 50+ members. I served as a first-year liaison, then co-treasurer, then co-president, and helped plan and run most of what’s below.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.65; font-weight: 600; color: #14213D">For me, Kasama is home far away from home. It was a warm space that embraced me when I was feeling lost, and I’m truly grateful for it.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #2E3850">Kasama is Yale’s Filipino student club, with 50+ members. I served as a first-year liaison, then co-treasurer, then co-president, and helped plan and run most of what’s below.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; font-weight: 600; color: #14213D">For me, Kasama is home far away from home. It was a warm space that embraced me when I was feeling lost, and I’m truly grateful for it.</p>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-<span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F2C46D"></span>Co-treasurer, 2025</span>
-<span aria-hidden="true" style="font-size: 18px; color: #6B7488">→</span>
-<span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3A5BD9"></span>Co-President, spring – fall 2026</span>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 1px #E1E5EC"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F2C46D"></span>Co-treasurer, 2025</span>
+<span aria-hidden="true" style="font-size: 16px; color: #6B7488">→</span>
+<span style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 1px #E1E5EC"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3A5BD9"></span>Co-President, spring – fall 2026</span>
 </div>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 16px; overflow: hidden; margin-top: 32px">
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">40</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">events in this archive</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">150+ → ~200</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">Barrio Fiesta attendance, 2025 to 2026</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">15 → 23</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">board members led as co-president</p></div>
-<div style="background: #FFFFFF; padding: 18px 20px"><p style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">10</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">collaborations with other groups</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DDE2EA; border-radius: 12px; overflow: hidden; margin-top: 24px">
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">40</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">events in this archive</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">150+ → ~200</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">Barrio Fiesta attendance, 2025 to 2026</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">15 → 23</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">board members led as co-president</p></div>
+<div style="background: #FFFFFF; padding: 13px 16px"><p style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">10</p><p style="margin: 4px 0 0; font-size: 14px; color: #4B5468">collaborations with other groups</p></div>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px) 16px; box-sizing: border-box">
-<h2 style="margin: 0 0 22px; font-weight: 800; font-size: clamp(28px, 6vw, 34px); letter-spacing: -0.025em">Featured</h2>
+<section style="max-width: 1140px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 32px) 16px; box-sizing: border-box">
+<h2 style="margin: 0 0 22px; font-weight: 700; font-size: 22px; letter-spacing: -0.025em">Featured</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px">
-<div class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 22px; overflow: hidden">
+<div class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 16 / 10; background: #F7D692; position: relative; overflow: hidden"><img alt="Dancers and board members on stage at Barrio Fiesta 2026, under a chalkboard that says Pista sa Nayon" loading="lazy" src="assets/barrio-fiesta-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <span style="font-size: 12px; font-weight: 700; color: #4B5468">CO-PRESIDENT · APR 2026</span>
-<span style="font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15">Barrio Fiesta 2026: <em>Pista sa Nayon</em></span>
+<span style="font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.15">Barrio Fiesta 2026: <em>Pista sa Nayon</em></span>
 <span style="font-size: 15px; line-height: 1.55; color: #4B5468">Led a 15-member board through ~four months of planning for Kasama’s annual showcase, and added five new folk dances, including Singkil and Pandanggo sa Ilaw.</span>
 <span style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; margin-top: 4px"><svg aria-hidden="true" height="18" style="flex-shrink: 0; margin-top: 2px" viewbox="0 0 24 24" width="18"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>~200 attendees, our biggest lineup yet</span>
 </div>
 </div>
-<a class="card" href="kasama-yalesoar.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 22px; overflow: hidden">
+<a class="card" href="kasama-yalesoar.html" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 16 / 10; background: #C9743F; position: relative; overflow: hidden"><img alt="Campaign graphic: “Send Kasama to FIL 2026” over a photo of students dancing Tinikling" loading="lazy" src="assets/soar-send-kasama.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <span style="font-size: 12px; font-weight: 700; color: #4B5468">CO-TREASURER → CO-PRESIDENT · 2025–26</span>
-<span style="font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15">The YaleSOAR alumni campaign</span>
+<span style="font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.15">The YaleSOAR alumni campaign</span>
 <span style="font-size: 15px; line-height: 1.55; color: #4B5468">Planned Kasama’s alumni giving campaign as co-treasurer and led it live as co-president, with an outreach committee, Instagram and email.</span>
 <span style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; margin-top: 4px"><svg aria-hidden="true" height="18" style="flex-shrink: 0; margin-top: 2px" viewbox="0 0 24 24" width="18"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>$1,500 from 19 donations, 200% of goal</span>
 <span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; color: #3A5BD9">Read the case study →</span>
 </div>
 </a>
-<div class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 22px; overflow: hidden">
+<div class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 16 / 10; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Yale’s delegation at the Filipino Ivy League Conference in 2026" loading="lazy" src="assets/fil-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <span style="font-size: 12px; font-weight: 700; color: #4B5468">CO-PRESIDENT · FEB 2026</span>
-<span style="font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15">Filipino Ivy League Conference 2026</span>
+<span style="font-weight: 700; font-size: 18px; letter-spacing: -0.02em; line-height: 1.15">Filipino Ivy League Conference 2026</span>
 <span style="font-size: 15px; line-height: 1.55; color: #4B5468">Recruited Yale’s delegation to the conference at UPenn (theme: <em>Bayanihan</em>) and handled funds, transportation and coordination with the other Ivies.</span>
 <span style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 700; margin-top: 4px"><svg aria-hidden="true" height="18" style="flex-shrink: 0; margin-top: 2px" viewbox="0 0 24 24" width="18"><polygon fill="#3A5BD9" points="12.00,1.00 13.42,7.63 18.47,3.10 15.72,9.30 22.46,8.60 16.60,12.00 22.46,15.40 15.72,14.70 18.47,20.90 13.42,16.37 12.00,23.00 10.58,16.37 5.53,20.90 8.28,14.70 1.54,15.40 7.40,12.00 1.54,8.60 8.28,9.30 5.53,3.10 10.58,7.63"></polygon></svg>Partly funded by the alumni campaign</span>
 </div>
 </div>
 </div>
 </section>
-<section style="max-width: 1140px; margin: 0 auto; margin-top: 32px; padding: clamp(84px, 10vw, 130px) clamp(20px, 5vw, 32px) 88px; box-sizing: border-box; position: relative"><div class="band" style="background: #DCE6FC; top: 0"></div>
+<section style="max-width: 1140px; margin: 0 auto; margin-top: 24px; padding: 18px clamp(20px, 5vw, 32px) 48px; box-sizing: border-box; position: relative">
 <div style="display: flex; align-items: center; gap: 14px">
 <svg aria-hidden="true" height="30" viewbox="0 0 24 24" width="30"><path d="M12 0 C12.5 8.2 13.3 10.9 18.5 12 C13.3 13.1 12.5 15.8 12 24 C11.5 15.8 10.7 13.1 5.5 12 C10.7 10.9 11.5 8.2 12 0 Z" fill="#14213D"></path></svg>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 6vw, 34px); letter-spacing: -0.025em">The Kasama Archive</h2>
+<h2 style="margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.025em">The Kasama Archive</h2>
 </div>
-<p style="margin: 10px 0 0; font-size: 17px; color: #4B5468; max-width: 680px">Everything else, newest first: food nights, workshops, collaborations and the small events that make a club feel like home.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 36px 0 18px; padding-top: 18px; border-top: 1px solid #DDE2EA">
-<h3 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Fall 2026</h3>
+<p style="margin: 10px 0 0; font-size: 16px; color: #4B5468; max-width: 680px">Everything else, newest first: food nights, workshops, collaborations and the small events that make a club feel like home.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 28px 0 14px; padding-top: 18px; border-top: 1px solid #DDE2EA">
+<h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Fall 2026</h3>
 <span style="font-size: 14px; color: #4B5468">as co-president</span>
 </div>
 <div class="arch" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Matt with Kasama’s outgoing and incoming board members at the 2026 turnover" loading="lazy" src="assets/turnover-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Dec 10, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Board Turnover Ceremony</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Board Turnover Ceremony</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">My last event as co-president. We passed Kasama on to the next board.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Kasama and Harvard Philippine Forum members at their mixer" loading="lazy" src="assets/harvard-mixer.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Nov 20, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Harvard x Kasama Mixer</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Harvard x Kasama Mixer</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A night with the Harvard Philippine Forum during Harvard-Yale weekend.</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A night with the Harvard Philippine Forum during Harvard-Yale weekend. I reached out to them first, and was our main contact through the planning.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Matt and four friends dressed up at Halo-Haloween 2026" loading="lazy" src="assets/halo-haloween-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 30, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Our yearly halo-halo night, in costume, at the Hopper Buttery.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Students eating rice and pancit by hand along a table lined with banana leaves" loading="lazy" src="assets/kamayan-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 17, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Kamayan</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Kamayan</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Our banana-leaf feast, eaten by hand. We started cooking the night before.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Kasama big sibs and little sibs talking over boba and snacks" loading="lazy" src="assets/meet-your-kapatid.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 7, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Meet Your Kapatid</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Meet Your Kapatid</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">The big reveal for Kasama Kapatid, our big sib, little sib program, with snacks and boba.</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">The big reveal for Kasama Kapatid, our big sib, little sib program. It was my idea: I made the form, did the pairings and picked the place. It brought out people we hadn’t seen much at Kasama.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Matt and Kasama members at the movie theater with popcorn and slushies" loading="lazy" src="assets/forgotten-island.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 3, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Forgotten Island Movie Trip</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Forgotten Island Movie Trip</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Organized a trip to see DreamWorks’ <em>Forgotten Island</em>, an animated movie built around Philippine mythology. Kasama covered the cost.</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">My co-president and I wanted to see DreamWorks’ <em>Forgotten Island</em>, so we took the club with us. We handled the sign-ups, tickets, Ubers and budget, and Kasama covered the cost.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Kasama members and guests in front of handwoven Philippine textiles" loading="lazy" src="assets/habi-textiles.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 2, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Habi: Philippine Textile Exhibit</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Habi: Philippine Textile Exhibit</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">An exhibit and talk on Philippine textiles, and our kickoff for Filipino American History Month. Helped promote it with Yale’s Southeast Asia Studies council.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Two people singing karaoke under colorful disco lights" loading="lazy" src="assets/karaoke-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 22, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Karaoke Night</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Karaoke Night</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Songs and snacks at the Asian American Cultural Center.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama members around a long dining hall table at the first dinner of the year" loading="lazy" src="assets/family-dinner.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 11, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Family Dinner</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Family Dinner</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Our first dinner of the school year, to welcome new and returning members.</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Our first dinner of the school year, to welcome new and returning members. I got it going and booked the room.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Kasama members behind a trifold board with the Philippine flag at Yale’s Extracurricular Bazaar" loading="lazy" src="assets/extracurricular-bazaar-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 6, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Yale Extracurricular Bazaar</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Yale Extracurricular Bazaar</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Tabled at Yale’s club fair to introduce new students to Kasama.</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Tabled at Yale’s club fair to introduce new students to Kasama. I set up the sign-up shifts.</p>
 </div>
 </article>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 44px 0 18px; padding-top: 18px; border-top: 1px solid #DDE2EA">
-<h3 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Spring 2026</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Spring 2026</h3>
 <span style="font-size: 14px; color: #4B5468">as co-president</span>
 </div>
 <div class="arch" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Graduating seniors wearing ribbon leis in front of a Philippine flag" loading="lazy" src="assets/pagtatapos-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 27, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Pagdiriwang ng Pagtatapos</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Pagdiriwang ng Pagtatapos</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Our send-off for graduating Filipino seniors, with a new name that means “celebration of graduation.”</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Matt and Kasama members at the 2026 AACC awards, two of them holding plaques" loading="lazy" src="assets/aacc-awards-2026.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 27, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">AACC Award Ceremony</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">AACC Award Ceremony</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">One of our own won the First-Year Award from the Asian American Cultural Center for her work on Barrio Fiesta.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Students learning Tinikling with bamboo poles at Cook and Chika" loading="lazy" src="assets/cook-chika.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 21, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Cook &amp; Chika</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Cook &amp; Chika</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Bulldog Days welcome for Yale admits with pancit, turon and a Tinikling workshop. Met 20+ admits.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Kasama members under the Little Manila Avenue sign in Queens, New York" loading="lazy" src="assets/kasama-nyc.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 20, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Kasama @ NYC</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Kasama @ NYC</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Day trip to Little Manila in Queens: Filipino businesses, regional food and talks on diaspora identity.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="The film’s title screen, projected in a classroom" loading="lazy" src="assets/film-screening.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 18, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em"><em>All the Things I Leave You</em> screening</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em"><em>All the Things I Leave You</em> screening</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Helped promote a private screening of a Filipino Indigenous LGBTQ film with its producer.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="A student panel talking to an audience at Taste of Tagalog" loading="lazy" src="assets/taste-of-tagalog.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 15, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Taste of Tagalog</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Taste of Tagalog</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Introduced the Yale community to the new Filipino language course, with a student panel and Filipino games.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="A glass of calamansi iced tea on a table with woven fans" loading="lazy" src="assets/hapag-kainan.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Mar 1, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Hapag Kainan</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Hapag Kainan</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Homestyle Filipino dinner pop-up with Asian Recipes at Yale. Capped at 60 and oversubscribed.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Kasama and JASU members around a table of rice, seaweed and toppings" loading="lazy" src="assets/onigiri-jasu.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Feb 13, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Make Your Own Onigiri, with JASU</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Make Your Own Onigiri, with JASU</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Onigiri with Filipino toppings like chicken adobo and spam, plus ube and matcha desserts.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Students painting batok designs on their arms around a long table, with plates of bibingka" loading="lazy" src="assets/batok-bibingka.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Feb 5, 2026</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Batok &amp; Bibingka</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Batok &amp; Bibingka</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E6EBFB; color: #2A44B0">CO-PRESIDENT</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Workshop on Filipino Indigenous tattooing (batok) with body paint, over bibingka.</p>
 </div>
 </article>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 36px 0 18px; padding-top: 18px; border-top: 1px solid #DDE2EA">
-<h3 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Fall 2025</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 28px 0 14px; padding-top: 18px; border-top: 1px solid #DDE2EA">
+<h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Fall 2025</h3>
 <span style="font-size: 14px; color: #4B5468">as co-treasurer</span>
 </div>
 <div class="arch" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Matt with Kasama’s outgoing and incoming board members at the 2025 turnover" loading="lazy" src="assets/turnover-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Dec 5, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Board Turnover Ceremony</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Board Turnover Ceremony</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">The night I went from co-treasurer to co-president.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Matt and Kasama members behind a table of Peach Float at the night market" loading="lazy" src="assets/night-market-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Dec 3, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">AASA Night Market</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">AASA Night Market</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E2F1EC; color: #1E6250">CLUB REP</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Co-led Kasama’s booth: planned, budgeted, baked and served Peach Float for 100+ people.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama members dressed up in jerseys and caps at Halo-Haloween" loading="lazy" src="assets/halo-haloween-group.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 31, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Annual halo-halo night, plus cookie sales for Mindanao earthquake relief. Led budgeting and prep.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="A long table covered in banana leaves, rice and Filipino food, with people seated on both sides" loading="lazy" src="assets/kamayan-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 26, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Kamayan</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Kamayan</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Traditional banana-leaf banquet for alumni, friends and family, eaten by hand. Managed funding.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Students chopping tomatoes in the kitchen for the FAHMily Weekend brunch" loading="lazy" src="assets/fahmily-brunch-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 5, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">FAHMily Weekend Brunch</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">FAHMily Weekend Brunch</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Brunch for Yale Family Weekend. Managed the budget, cooked and served.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="UConn FASA and Kasama members together behind a Philippine flag" loading="lazy" src="assets/uconn-kasama.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 20, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">UConn FASA x Kasama</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">UConn FASA x Kasama</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A collab with UConn’s Filipino club. We hosted them at Yale, got to know each other, and I handled catering.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Students singing along to karaoke under blue lights" loading="lazy" src="assets/karaoke-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 12, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Karaoke Night</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Karaoke Night</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Back-to-school welcome. Managed the budget and food.</p>
 </div>
 </article>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 36px 0 18px; padding-top: 18px; border-top: 1px solid #DDE2EA">
-<h3 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Spring 2025</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 28px 0 14px; padding-top: 18px; border-top: 1px solid #DDE2EA">
+<h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Spring 2025</h3>
 <span style="font-size: 14px; color: #4B5468">as co-treasurer</span>
 </div>
 <div class="arch" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Five Kasama members, some wearing ribbon leis, in front of a Philippine flag" loading="lazy" src="assets/senior-send-off-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 30, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Senior Send-Off</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Senior Send-Off</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A small but sweet ceremony for our graduating Filipino seniors.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Matt holding his certificate next to Kasama members with their award plaques" loading="lazy" src="assets/aacc-awards-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 29, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">AACC Award Ceremony</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">AACC Award Ceremony</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Kasama won an award, and I was nominated for the First-Year Award, from the Asian American Cultural Center.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama members around a long table with bowls of homecooked food" loading="lazy" src="assets/homecooked-dinner-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 25, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Homecooked Family Dinner</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Homecooked Family Dinner</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A homecooked Filipino dinner around one long table at the cultural center.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Performers and board members on stage at the 36th annual Barrio Fiesta, holding Tinikling poles" loading="lazy" src="assets/barrio-fiesta-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Apr 12, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Barrio Fiesta 2025: <em>Kasamarama</em></h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Barrio Fiesta 2025: <em>Kasamarama</em></h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Annual cultural showcase inspired by Filipino game shows. Ran the budget and secured $851. Over 150 attendees.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Hands rolling purple ube cookie dough in powdered sugar" loading="lazy" src="assets/ube-cooking-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Mar 6, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Ube Cooking Night</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Ube Cooking Night</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Baked ube treats with Indigenous Peoples of Oceania at the Native American Cultural Center.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Kasama and ViSA members crowded together at their karaoke mixer" loading="lazy" src="assets/visa-karaoke-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Feb 28, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Kasama x ViSA Karaoke</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Kasama x ViSA Karaoke</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A karaoke mixer with Yale’s Vietnamese student club. Budgeted it, got the food and prepped everything with my co-treasurer.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Students sitting together in a lounge after the visibility workshop" loading="lazy" src="assets/visibility-workshop-2025.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Feb 15, 2025</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Tagalog @ Yale: A Workshop on Visibility</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Tagalog @ Yale: A Workshop on Visibility</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #FBEFD6; color: #7A5410">CO-TREASURER</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">A workshop on what language means to us, held with the push for Filipino classes at Yale.</p>
 </div>
 </article>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 44px 0 18px; padding-top: 18px; border-top: 1px solid #DDE2EA">
-<h3 style="margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">Fall 2024</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Fall 2024</h3>
 <span style="font-size: 14px; color: #4B5468">as first-year liaison</span>
 </div>
 <div class="arch" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px">
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Yale’s delegation under a balloon arch at the first Filipino Ivy League Conference" loading="lazy" src="assets/fil-2024.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Nov 1 – 2, 2024</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Filipino Ivy League Conference 2024</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Filipino Ivy League Conference 2024</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E2F1EC; color: #1E6250">FIRST-YEAR LIAISON</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">The first one ever, hosted at Princeton. I went with Yale’s delegation.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #A9D2C8; position: relative; overflow: hidden"><img alt="Scooping ube ice cream into cups of halo-halo" loading="lazy" src="assets/halo-haloween-2024.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 31, 2024</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Halo-Haloween</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E2F1EC; color: #1E6250">FIRST-YEAR LIAISON</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Bought the ingredients with my fellow first-year liaison and carried them to the cultural center, then helped prep and serve.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #B9C9F6; position: relative; overflow: hidden"><img alt="Matt and four Kasama friends in the cultural center kitchen, holding bowls of mango sago" loading="lazy" src="assets/mango-sago-2024.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Oct 9, 2024</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Mango Sago + Game Night</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Mango Sago + Game Night</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E2F1EC; color: #1E6250">FIRST-YEAR LIAISON</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">The first-year liaisons’ own event. We planned it, budgeted it and ran it.</p>
 </div>
 </article>
-<article class="card" style="background: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<article class="card" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #E1E5EC">
 <div style="width: 100%; aspect-ratio: 3 / 2; background: #F7D692; position: relative; overflow: hidden"><img alt="Kasama members and their families together at the Family Weekend brunch" loading="lazy" src="assets/family-brunch-2024.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
 <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 7px">
 <span style="font-size: 12px; font-weight: 600; color: #6B7488">Sep 29, 2024</span>
-<h3 style="margin: 0; font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em">Family Weekend Brunch</h3>
+<h3 style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em">Family Weekend Brunch</h3>
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #E2F1EC; color: #1E6250">FIRST-YEAR LIAISON</span>
 <p style="margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4B5468">Helped cook, set up and serve brunch for members and their families on Yale Family Weekend.</p>
 </div>
 </article>
 </div>
 </section>
+<section id="contact" style="max-width: 1140px; margin: 0 auto; padding-left: clamp(20px, 5vw, 32px); padding-right: clamp(20px, 5vw, 32px); padding-bottom: 48px; box-sizing: border-box">
+<div style="border-top: 1px solid #D8DDE6; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 28px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -0.015em">Let’s work together.</h2>
+<p style="margin: 5px 0 0; font-size: 15px; line-height: 1.5; color: #4B5468">Summer 2027: strategy, operations, program or data roles.</p>
 </div>
-<script>(()=>{const b=document.querySelector('[data-back]'),r=document.referrer;if(!r)return;const u=new URL(r);if(u.origin===location.origin&&u.pathname.replace('index.html','')===location.pathname.replace(/[^/]*$/,'')){b.href='index.html';b.textContent='← All work'}})()</script>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button aria-label="Copy my email, matt.sareno@yale.edu" class="copy" data-click="copyEmail" style="display: inline-grid; padding: 11px 16px; border: 0; background: #14213D; color: #FFFFFF; border-radius: 8px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer" type="button">
+<span data-bind='{"style": "grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; visibility: {{emailShow}}"}'>matt.sareno@yale.edu<svg aria-hidden="true" fill="none" height="16" stroke="#C9D6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><rect height="12" rx="3" width="12" x="9" y="9"></rect><path d="M5 15 H4.500 A1.500 1.500 0 0 1 3 13.500 V5 A2 2 0 0 1 5 3 H13.500 A1.500 1.500 0 0 1 15 4.500 V5"></path></svg></span>
+<span role="status" style="grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px"><span data-bind='{"style": "display: inline-flex; align-items: center; gap: 9px; visibility: {{copiedShow}}"}'>Copied!<svg aria-hidden="true" fill="none" height="16" stroke="#A9DCCB" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M4 12.500 L10 18 L20 6.500"></path></svg></span></span>
+</button>
+<a href="https://www.linkedin.com/in/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">LinkedIn</a>
+<a href="https://github.com/mattsareno" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">GitHub</a>
+<a href="assets/Matt-Sareno-Resume.pdf" rel="noopener" style="padding: 10px 15px; border: 1px solid #C3CAD6; border-radius: 8px; font-weight: 600; font-size: 14px" target="_blank">Resume</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s);render()}}
+class Component extends DCLogic {
+  state = { copied: false };
+  copyEmail = async () => {
+    const email = 'matt.sareno@yale.edu';
+    let ok = true;
+    try { await navigator.clipboard.writeText(email); }
+    catch (e) {
+      // older browsers: copy through a hidden text box
+      const was = document.activeElement, box = document.createElement('textarea');
+      box.value = email; box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box); box.select();
+      ok = document.execCommand('copy');
+      box.remove(); if (was) was.focus({ preventScroll: true });
+    }
+    if (!ok) return;
+    this.setState({ copied: true });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.setState({ copied: false }), 2000);
+  };
+  renderVals() {
+    return { copyEmail: this.copyEmail, emailShow: this.state.copied ? 'hidden' : 'visible', copiedShow: this.state.copied ? 'visible' : 'hidden' };
+  }
+}
+const c=new Component(),q=s=>document.querySelectorAll(s);
+function render(){const v=c.renderVals(),f=t=>t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]);
+q('[data-if]').forEach(e=>{e.hidden=!v[e.dataset.if]});
+q('[data-bind]').forEach(e=>{for(const [a,t] of Object.entries(JSON.parse(e.dataset.bind)))e.setAttribute(a,f(t))});
+q('[data-click]').forEach(e=>{e.onclick=v[e.dataset.click]});
+q('[data-ref]').forEach(e=>{if(e.offsetParent&&!e.done){e.done=1;v[e.dataset.ref](e)}})}
+render();
+</script><script>(()=>{const b=document.querySelector('[data-back]'),r=document.referrer;if(!r)return;const u=new URL(r);if(u.origin===location.origin&&u.pathname.replace('index.html','')===location.pathname.replace(/[^/]*$/,'')){b.href='index.html';b.textContent='← All work'}})()</script>
 </body>
 </html>
